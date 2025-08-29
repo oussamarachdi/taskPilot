@@ -5,6 +5,8 @@ from uuid import uuid4
 import sqlite3
 from storage.db import get_conn, now_iso
 from settings import PORT
+from agents.coordinator import run_question
+
 
 
 app = FastAPI(title="TaskPilot MCP Server")
@@ -153,6 +155,14 @@ def update_task(inp: UpdateTaskIn):
             raise HTTPException(404, "task not found")
     return {"ok": True}
 
+class PlanIn(BaseModel):
+    question: str
+
+@app.post("/plan")
+def plan_endpoint(inp: PlanIn):
+    """Run the Retriever -> Analyst pipeline and return a plan."""
+    out = run_question(inp.question)
+    return out
 
 @app.get("/")
 def root():

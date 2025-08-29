@@ -6,3 +6,7 @@ requests
 python-dotenv
 openai
 google-generativeai
+notion-client
+python-dotenv
+streamlit
+requests
